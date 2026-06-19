@@ -67,6 +67,9 @@ export function useStorage() {
   function printImage(dataUrl: string) {
     const printWindow = window.open('', '_blank')
     if (!printWindow) return
+    printWindow.onload = () => {
+      printWindow.print()
+    }
     printWindow.document.write(`
       <html>
         <head><title>剪纸作品打印</title></head>
@@ -76,9 +79,6 @@ export function useStorage() {
       </html>
     `)
     printWindow.document.close()
-    printWindow.onload = () => {
-      printWindow.print()
-    }
   }
 
   load()

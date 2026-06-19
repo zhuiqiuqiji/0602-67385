@@ -7,7 +7,9 @@ import { useStorage } from '@/composables/useStorage'
 const router = useRouter()
 const storage = useStorage()
 
-const sortedArtworks = computed(() => [...storage.artworks.value])
+const sortedArtworks = computed(() =>
+  [...storage.artworks.value].sort((a, b) => b.createdAt - a.createdAt),
+)
 
 function handleDownload(id: string) {
   const artwork = storage.getArtwork(id)

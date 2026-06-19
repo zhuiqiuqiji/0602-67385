@@ -45,7 +45,6 @@ export function useSymmetry() {
 
     for (const angle of angles) {
       transforms.push((p: Point) => rotatePoint(p, config.center, angle))
-      transforms.push((p: Point) => mirrorPoint(p, config.center, angle))
     }
 
     return transforms

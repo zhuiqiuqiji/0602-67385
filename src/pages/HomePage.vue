@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { BookOpen, Users, Trophy } from 'lucide-vue-next'
 import SymmetrySelector from '@/components/SymmetrySelector.vue'
 import { useStorage } from '@/composables/useStorage'
 import type { FoldMode } from '@/composables/useSymmetry'
@@ -18,6 +19,18 @@ function goGallery() {
   router.push('/gallery')
 }
 
+function goCulture() {
+  router.push('/culture')
+}
+
+function goCommunity() {
+  router.push('/community')
+}
+
+function goCompetition() {
+  router.push('/competition')
+}
+
 const decorPatterns = [
   { top: '10%', left: '5%', rotate: 15, delay: '0s', duration: '18s', size: '40px' },
   { top: '20%', left: '85%', rotate: -20, delay: '3s', duration: '22s', size: '35px' },
@@ -25,6 +38,12 @@ const decorPatterns = [
   { top: '70%', left: '90%', rotate: -10, delay: '9s', duration: '20s', size: '30px' },
   { top: '40%', left: '3%', rotate: 45, delay: '2s', duration: '19s', size: '25px' },
   { top: '85%', left: '50%', rotate: -35, delay: '7s', duration: '17s', size: '38px' },
+]
+
+const quickLinks = [
+  { label: '文化科普', desc: '六大门派 · 千年传承', icon: BookOpen, color: 'from-purple-500 to-indigo-500', action: goCulture },
+  { label: '作品社区', desc: '分享交流 · 点赞互动', icon: Users, color: 'from-emerald-500 to-teal-500', action: goCommunity },
+  { label: '剪纸比赛', desc: '大赛在即 · 赢取大奖', icon: Trophy, color: 'from-amber-500 to-orange-500', action: goCompetition },
 ]
 </script>
 
@@ -68,7 +87,7 @@ const decorPatterns = [
         <SymmetrySelector v-model="selectedFold" />
       </div>
 
-      <div class="flex gap-4 animate-slide-up" style="animation-delay: 0.4s">
+      <div class="flex gap-4 animate-slide-up flex-wrap justify-center" style="animation-delay: 0.4s">
         <button class="btn-red text-xl px-10 py-3" @click="startCreate">
           开始创作
         </button>
@@ -78,6 +97,26 @@ const decorPatterns = [
           @click="goGallery"
         >
           我的画廊
+        </button>
+      </div>
+
+      <div class="w-full max-w-3xl grid grid-cols-1 sm:grid-cols-3 gap-4 animate-slide-up" style="animation-delay: 0.5s">
+        <button
+          v-for="link in quickLinks"
+          :key="link.label"
+          class="group relative overflow-hidden rounded-2xl p-5 text-left gold-border bg-white/70 hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+          @click="link.action"
+        >
+          <div
+            :class="['absolute -right-8 -top-8 w-24 h-24 rounded-full opacity-10 group-hover:opacity-20 transition-opacity bg-gradient-to-br', link.color]"
+          ></div>
+          <div
+            :class="['w-11 h-11 rounded-xl flex items-center justify-center text-white mb-3 shadow-md bg-gradient-to-br', link.color]"
+          >
+            <component :is="link.icon" class="w-6 h-6" />
+          </div>
+          <div class="font-brush text-xl text-ink-black mb-1">{{ link.label }}</div>
+          <div class="text-xs text-ink-black/60 font-serif-cn">{{ link.desc }}</div>
         </button>
       </div>
 
